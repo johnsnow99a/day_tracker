@@ -1,6 +1,7 @@
 import os
 import csv
 from pathlib import Path
+import flet as ft
 
 class day_track:
 
@@ -41,53 +42,63 @@ class day_track:
         except (FileNotFoundError, PermissionError):
             print("Unable to access the file")
 
-    def menu(self):
+    def menu(self,page:ft.Page):
+        page.title="DAY TRACKER"
+        text1 = ft.Text("*" * 10 + " DAY TRACKER " + "*" * 10)
+        text2=ft.Text("WELCOME TO THE APPLICATION\nPLEASE CHOOSE AN OPTION:")
+        text3=ft.Text("1 — Add New Task — ثبت کار جدید")
+        text4=ft.Text("2 — Daily Tasks — مشاهده کارهای روزانه")
+        text5=ft.Text("3 — Edit Task — ویرایش کار")
+        text6=ft.Text("4 — Delete Task — حذف کار")
+        text7=ft.Text("5 — Task History — سوابق کارها")
+        text8=ft.Text("6 — Daily Report — گزارش روزانه")
+        text9=ft.Text("7 — Life Progress — درصد پیشرفت زندگی")
+        text10=ft.Text("8 — Settings")
+        text11=ft.Text("0 — Exit")
+        choose = ft.TextField(label="PLEASE ENTER AN OPTION NUMBER")
+        def choose_option(event):
+            option = choose.value
 
-        while True:
-            print("*" * 30, "DAY TRACKER", "*" * 30)
-            print("WELCOME TO THE APPLICATION\nPLEASE CHOOSE AN OPTION:")
-            print("1 — Add New Task — ثبت کار جدید")
-            print("2 — Daily Tasks — مشاهده کارهای روزانه")
-            print("3 — Edit Task — ویرایش کار")
-            print("4 — Delete Task — حذف کار")
-            print("5 — Task History — سوابق کارها")
-            print("6 — Daily Report — گزارش روزانه")
-            print("7 — Life Progress — درصد پیشرفت زندگی")
-            print("8 — Settings")
-            print("0 — Exit")
-
-            choose = input("PLEASE ENTER AN OPTION NUMBER: (ex:1) ")
-
-            if choose == "1":
+            if option == "1":
                 self.add()
 
-            elif choose == "2":
+            elif option == "2":
                 self.tasks()
 
-            elif choose == "3":
+            elif option == "3":
                 self.edit_()
 
-            elif choose == "4":
+            elif option == "4":
                 self.delete_()
 
-            elif choose == "5":
+            elif option == "5":
                 self.history_()
 
-            elif choose == "6":
+            elif option == "6":
                 self.daily_report()
 
-            elif choose == "7":
+            elif option == "7":
                 self.life_p()
 
-            elif choose == "8":
+            elif option == "8":
                 self.sett_()
 
-            elif choose == "0":
+            elif option == "0":
                 print("Thank you for using Day Tracker!")
-                break
 
             else:
-                print("Invalid input. Please enter a correct option.")
+                print("Invalid input")
+        button=ft.Button("submit",on_click=choose_option)
+        cl=ft.Column(controls=[text1,text2,text3,text4,text5,text6,text7,text8,text9,text10,text11,choose,button])
+
+        
+        
+
+        page.add(cl)
+
+       
+
+            
     def add(self):
         MY_NEW_LIST = []
 
